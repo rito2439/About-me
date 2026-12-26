@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@font-face { font-family: "Afacad:Regular"; src: url("https://static.figma.com/font/Afacad_wght__1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Higure Gothic:Medium"; src: url("/fonts/Higure_Gothic-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Makinas:4 Flat"; src: url("/fonts/Makinas-4_Flat.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP:DemiLight"; src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2"); font-weight: 350; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP:Regular"; src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans JP:Medium"; src: url("https://static.figma.com/font/NotoSansJP-VF_2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zen Old Mincho:Black"; src: url("https://static.figma.com/font/ZenOldMincho-Black_1") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Zen Old Mincho:SemiBold"; src: url("https://static.figma.com/font/ZenOldMincho-SemiBold_1") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Anonymous Pro:Regular"; src: url("https://static.figma.com/font/AnonymousPro-Regular_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Roboto:Regular"; src: url("https://static.figma.com/font/Roboto_wdth_wght__3") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+
+@theme {
+  --font-brand: "Afacad:Regular", sans-serif;
+  --font-tagline: "Higure Gothic:Medium", sans-serif;
+  --font-input: "Noto Sans JP:DemiLight", sans-serif;
+  --font-search: "Noto Sans JP:Regular", sans-serif;
+  --font-mediumish: "Noto Sans JP:Medium", sans-serif;
+  --font-caption: "Roboto:Regular", sans-serif;
+  --animate-reveal: reveal 300ms ease-out both;
+  @keyframes reveal { from { opacity: 0; } to { opacity: 1; } }
+}
+
+.neu-raised {
+  border-color: #f8f8f8;
+  background-color: #f0f0f0;
+  box-shadow: 6px 6px 12px #d1d1d1, -6px -6px 12px #fff;
+}
+
+.neu-inset {
+  border-color: #e8e8e8;
+  background-color: #f0f0f0;
+  box-shadow: inset 4px 4px 8px #d1d1d1, inset -4px -4px 8px #fff;
+}
+
+.neu-pressable {
+  transition: box-shadow 160ms ease, transform 160ms ease;
+}
+
+.neu-pressable:active {
+  transform: translateY(1px);
+  box-shadow: inset 3px 3px 7px #d1d1d1, inset -3px -3px 7px #fff;
+}
+
+.neu-accent {
+  box-shadow: 4px 4px 9px #c9a5a5, -4px -4px 9px #fff;
+  transition: box-shadow 160ms ease, transform 160ms ease, filter 160ms ease;
+}
+
+.neu-accent:active {
+  transform: translateY(1px);
+  box-shadow: inset 3px 3px 7px #a63232, inset -3px -3px 7px #ff7777;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: "Makinas:4 Flat", "Noto Sans JP:Regular", sans-serif;
+  }
+
+  button:not(:disabled) { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

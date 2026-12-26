@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="42.4014" height="10.6709" viewBox="0 0 42.4014 10.6709" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#227;&#129;&#149;&#227;&#129;&#182;">
+<circle id="Ellipse 118" cx="5.33545" cy="5.33545" r="4.83545" fill="#28C941" stroke="#12AF2A"/>
+<circle id="Ellipse 119" cx="21.0063" cy="5.33545" r="4.83545" fill="#F2BE4D" stroke="#DEAA3B"/>
+<g id="Ellipse 120">
+<ellipse cx="36.8716" cy="5.33545" rx="5.5298" ry="5.33545" fill="#EA6A5C"/>
+<mask id="stroke0_0_29" fill="white">
+<path d="M31.3418 5.33545C31.3418 8.28214 33.8175 10.6709 36.8716 10.6709C39.9256 10.6709 42.4014 8.28214 42.4014 5.33545C42.4014 2.38876 39.9256 0 36.8716 0C33.8175 0 31.3418 2.38876 31.3418 5.33545Z"/>
+</mask>
+<ellipse cx="36.8716" cy="5.33545" rx="5.5298" ry="5.33545" stroke-width="2" stroke="#D75648" mask="url(#stroke0_0_29)"/>
+</g>
+</g>
+</svg>

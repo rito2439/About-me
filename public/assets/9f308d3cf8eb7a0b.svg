@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="23.1699" height="13.3428" viewBox="0 0 23.1699 13.3428" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Union" filter="url(#filter0_i_0_46)">
+<path d="M23.1699 1.70117L13.2773 11.6406L13.2783 11.6416L11.585 13.3428L0 1.70117L1.69336 0L11.585 9.94043L21.4775 0L23.1699 1.70117Z" fill="#2A2A2A"/>
+</g>
+<defs>
+<filter id="filter0_i_0_46" x="0" y="0" width="23.5647" height="13.7376" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="0.394794" dy="0.394794"/>
+<feGaussianBlur stdDeviation="0.243498"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 0"/>
+<feBlend mode="normal" in2="shape" result="effect1_innerShadow_0_46"/>
+</filter>
+</defs>
+</svg>

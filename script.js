@@ -355,7 +355,7 @@ const CARD_TYPES = TEMPLATE_DATA.templates;
                 ctx.font = '600 22px "Shippori Mincho", serif';
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
-                ctx.fillText('台紙画像を読み込み中...', W / 2, H / 2);
+                ctx.fillText('台紙画像読み込み中...', W / 2, H / 2);
             }
 
             const template = CARD_TYPES.find(item => item.id === state.typeId) || CARD_TYPES[0];
