@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 const title = '東方自己紹介カード１'
@@ -202,9 +202,9 @@ function Art({ file, alt = '', className = '' }: { file: string; alt?: string; c
 }
 
 function Brand({ hero = false }: { hero?: boolean }) {
-  return <span className={`inline-flex items-center justify-center gap-[0.16em] whitespace-nowrap font-brand leading-none tracking-[-.045em] ${hero ? 'text-[clamp(44px,11.6vw,88.405px)] text-white' : 'text-[clamp(25px,5.2vw,39.864px)]'}`}>
+  return <span className={`inline-flex items-center justify-center gap-[0.16em] whitespace-nowrap font-brand leading-none tracking-[-.045em] ${hero ? 'text-[clamp(44px,11.6vw,88.405px)] text-white' : 'text-[clamp(25px,5.2vw,39.864px)] text-black'}`}>
     <Art file={hero ? '83ccea21d13edaa9.png' : 'e8192a5db43feac0.png'} className={`size-[.62em] object-contain ${hero ? 'brightness-0 invert' : ''}`} />
-    <span>A<span className="tracking-[-.03em]">b</span><span className="tracking-[-.05em]">o</span>ut m<span>e</span><span className="tracking-[-.06em]">!</span>!</span>
+    <span>A<span className="tracking-[-.03em]">b</span><span className="tracking-[-.05em]">o</span>ut m<span>e</span><span className="tracking-[-.06em]">!</span>! <span className="relative -top-[.04em] ml-[-.025em] text-[.78em]">β</span></span>
   </span>
 }
 
@@ -250,9 +250,9 @@ function Home({ open, compact }: { open: () => void; compact: boolean }) {
   </>
 }
 
-function Footer({ info, compact }: { info: (label: string) => void; compact: boolean }) {
+function Footer({ info, compact, inert = false }: { info: (label: string) => void; compact: boolean; inert?: boolean }) {
   const arrow = compact ? '4979761ab19305f7.svg' : 'ce2f900a8a8f8344.svg'
-  return <footer className="border-t border-[#e7e5e4] bg-[#fafafa] px-[10%] pb-4 pt-5 text-[clamp(11px,1.85vw,14px)] tracking-[.07em]">
+  return <footer inert={inert} aria-hidden={inert} className="border-t border-[#e7e5e4] bg-[#fafafa] px-[10%] pb-4 pt-5 text-[clamp(11px,1.85vw,14px)] tracking-[.07em]">
     <div className="mx-auto max-w-[595.652px]">
       <div className="flex items-end justify-between gap-2 leading-tight">
         <button onClick={() => info('バグ報告フォーム')} className="flex min-h-11 items-end gap-1 pb-1">バグ報告フォーム<Art file={arrow} className="mb-[.25em] w-[.7em]" /></button>
@@ -261,17 +261,17 @@ function Footer({ info, compact }: { info: (label: string) => void; compact: boo
           <button onClick={() => info('製作者のTwitter')} className="flex min-h-8 items-center gap-1">製作者のTwitter<Art file={arrow} className="w-[.7em]" /></button>
         </div>
       </div>
-      <Art file="a3d72bf266ddcfd1.svg" className="h-px w-full" />
-      <p className="mt-2 text-center tracking-[.11em]">@About me!! 2026</p>
+      <div role="separator" aria-orientation="horizontal" className="h-px w-full bg-[#b5b5b5]" />
+      <p className="mt-2 text-center tracking-[.11em]">@About me!! β 2026</p>
     </div>
   </footer>
 }
 
-function Back({ onClick, small = false }: { onClick: () => void; small?: boolean }) {
-  return <button onClick={onClick} type="button" className={`inline-flex min-h-11 items-center gap-1 font-brand ${small ? 'text-[16px]' : 'text-[20px]'}`}><Art file={small ? 'fb595a1863613dd0.svg' : 'baa84b9e6afe1c1d.svg'} className="w-[.76em] rotate-180" />Back</button>
+function Back({ onClick, small = false, label = 'Back' }: { onClick: () => void; small?: boolean; label?: string }) {
+  return <button onClick={onClick} type="button" className={`inline-flex min-h-11 items-center gap-1 font-brand ${small ? 'text-[16px]' : 'text-[20px]'}`}><Art file={small ? 'fb595a1863613dd0.svg' : 'baa84b9e6afe1c1d.svg'} className="w-[.76em] rotate-180" />{label}</button>
 }
 
-function CardListing({ onSelectColor }: { onSelectColor: (index: number, source: HTMLElement) => void }) {
+function CardListing({ onSelectColor, compact }: { onSelectColor: (index: number, source: HTMLElement) => void; compact: boolean }) {
   const [expanded, setExpanded] = useState(false)
   const [candidate, setCandidate] = useState<number | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
@@ -283,24 +283,16 @@ function CardListing({ onSelectColor }: { onSelectColor: (index: number, source:
   }, [candidate])
 
   return <article className={`${cardSurface} overflow-hidden`}>
-    <button
-      type="button"
-      aria-expanded={expanded}
-      aria-controls="template-color-variants"
-      onClick={() => setExpanded(value => !value)}
-      className="group grid w-full grid-cols-[1.06fr_1fr] items-start gap-[5.3%] p-[5.5%] text-left hover:bg-[#fafafa]"
-    >
+    <div className="group grid w-full grid-cols-[1.06fr_1fr] items-start gap-[5.3%] p-[5.5%] text-left">
       <span className="overflow-hidden rounded-[4px]">
         <Art file={themes[0][1]} alt={title} className={`${thumb} card-image-zoom`} />
       </span>
-      <span className="min-w-0">
+      <span className="min-w-0 flex flex-col self-stretch [container-type:inline-size]">
         <span className="flex flex-wrap gap-1 text-[clamp(9px,1.36vw,10.31px)]">
           {['#東方project', '#東方'].map(tag => <span key={tag} className="rounded-full bg-[#fcfcfc] px-[.45em] shadow-[1px_1px_2px_#0003]">{tag}</span>)}
         </span>
-        <span className="mt-[7%] flex items-start justify-between gap-1 text-[clamp(15px,3.29vw,25px)] leading-tight">
-          <span>{title}</span><span aria-hidden className="shrink-0">{expanded ? '−' : '＋'}</span>
-        </span>
-        <span className="mt-1 flex items-center gap-1 text-[clamp(9px,1.28vw,10px)] text-[#636363]" aria-label="評価 3.2 / 5"><Art file="716c0b5590afaafa.svg" className="w-[23%]" />3.2</span>
+        <span className="mt-[7%] block whitespace-nowrap text-[min(clamp(15px,3.29vw,25px),9.8cqi)] leading-tight">{title}</span>
+        <span className="mt-[5.6px] flex items-center gap-[5.6px] text-[clamp(12.6px,1.792vw,14px)] text-[#636363]" aria-label="評価 3.2 / 5"><Art file="716c0b5590afaafa.svg" className="w-[32.2%]" />3.2</span>
         <span aria-hidden className="mt-[12%] flex flex-wrap items-center gap-1">
           {themes.map(([label], index) => <span
               key={label}
@@ -308,8 +300,18 @@ function CardListing({ onSelectColor }: { onSelectColor: (index: number, source:
               style={{ backgroundColor: themeSwatches[index] }}
             />)}
         </span>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="template-color-variants"
+          onClick={() => setExpanded(value => !value)}
+          className="group relative mt-auto flex aspect-[4.6/1] w-full max-w-[246px] shrink-0 items-center justify-center gap-[.22em] overflow-hidden rounded-md bg-[#ff5858] text-[clamp(14px,3.92vw,29.832px)] tracking-[.06em] text-white shadow-[0_4px_7px_#0003] hover:bg-[#d23b3b]"
+        >
+          <Art file={compact ? '7d8f7576f0664e7f.svg' : '151493368c1351b8.svg'} className="pointer-events-none absolute inset-0 h-full w-full" />
+          <span className="relative">Collarを選択</span>
+        </button>
       </span>
-    </button>
+    </div>
     <div id="template-color-variants" hidden={!expanded} className="border-t border-[#e5e5e5] px-[5.5%] py-3">
       <div className="color-variant-scroll flex gap-3 overflow-x-auto pb-2" aria-label="色のバリエーション">
         {themes.map(([label, file], index) => <button
@@ -326,23 +328,26 @@ function CardListing({ onSelectColor }: { onSelectColor: (index: number, source:
         </button>)}
       </div>
     </div>
-    <dialog ref={dialog} onClose={() => setCandidate(null)} aria-labelledby="template-color-dialog-title" className="m-auto max-h-[92dvh] w-[min(88%,460px)] overflow-y-auto rounded-[10px] bg-[#fafafa] p-5 text-[#222] shadow-xl backdrop:bg-black/40">
+    <dialog ref={dialog} onClose={() => setCandidate(null)} aria-labelledby="template-color-dialog-title" className="focus-in m-auto max-h-[92dvh] w-[min(88%,460px)] overflow-y-auto rounded-[10px] bg-[#fafafa] p-5 text-[#222] shadow-xl backdrop:bg-black/40">
       {candidate !== null && <>
         <h2 id="template-color-dialog-title" className="text-center text-lg">{themes[candidate][0]}を選択</h2>
         <Art file={themes[candidate][1]} alt={`${themes[candidate][0]}のカードプレビュー`} className="mx-auto mt-3 max-h-[62dvh] w-auto max-w-full rounded-[4px] border border-[#cacaca] shadow-[1px_2px_2px_#0002]" />
-        <div className="mt-4 flex justify-center gap-3">
+        <div className="focus-in-actions mt-4 grid justify-items-center gap-1">
           <button type="button" onClick={() => {
             const source = candidateSource.current
-            if (source) onSelectColor(candidate, source)
-          }} className="min-h-11 rounded-md bg-[#b93636] px-5 text-white">選択</button>
-          <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 rounded-md border border-[#aaa] bg-white px-5">キャンセル</button>
+            if (!source) return
+            dialog.current?.close()
+            setCandidate(null)
+            onSelectColor(candidate, source)
+          }} className="min-h-11 rounded-md bg-[#b93636] px-5 text-white">選択する</button>
+          <button type="button" onClick={() => dialog.current?.close()} className="min-h-[29.333px] px-[13.333px] text-[9.333px] leading-[13.333px] text-[#666]">キャンセル</button>
         </div>
       </>}
     </dialog>
   </article>
 }
 
-function ProfileCard({ tone, draft, innerRef, fullscreen = false, fitScreen = false }: { tone: number; draft: Draft; innerRef: React.Ref<HTMLDivElement>; fullscreen?: boolean; fitScreen?: boolean }) {
+function ProfileCard({ tone, draft, innerRef, fullscreen = false, fitScreen = false, navCollapsed = false }: { tone: number; draft: Draft; innerRef: React.Ref<HTMLDivElement>; fullscreen?: boolean; fitScreen?: boolean; navCollapsed?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [background, setBackground] = useState<{ image: HTMLImageElement; tone: number } | null>(null)
 
@@ -429,10 +434,10 @@ function ProfileCard({ tone, draft, innerRef, fullscreen = false, fitScreen = fa
     className="relative isolate mx-auto aspect-[2693/3811] w-full origin-top-left"
     style={fullscreen ? {
       position: 'absolute',
-      top: 'calc(clamp(45px, 8.8vw, 67px) + clamp(44px, 7.5vw, 57px))',
+      top: navCollapsed ? 'clamp(45px, 8.8vw, 67px)' : 'calc(clamp(45px, 8.8vw, 67px) + clamp(44px, 7.5vw, 57px))',
       left: 0,
       right: 0,
-      width: fitScreen ? 'min(100vw, calc((100dvh - clamp(45px, 8.8vw, 67px) - clamp(44px, 7.5vw, 57px) - clamp(42px, 7.86vw, 60px)) * 0.707))' : '100%',
+      width: fitScreen ? `min(100vw, calc((100dvh - clamp(45px, 8.8vw, 67px) - ${navCollapsed ? '0px' : 'clamp(44px, 7.5vw, 57px)'} - clamp(42px, 7.86vw, 60px)) * 0.707))` : '100%',
       marginInline: 'auto',
     } : undefined}
   >
@@ -463,6 +468,9 @@ export default function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const saveDialog = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
+  const menuToggle = useRef<HTMLButtonElement>(null)
+  const menuPanel = useRef<HTMLElement>(null)
+  const menuWasOpen = useRef(false)
   const preview = useRef<HTMLDivElement>(null)
   const dragY = useRef<number | null>(null)
   const didDrag = useRef(false)
@@ -507,6 +515,7 @@ export default function App() {
       const next = isRecord(event.state) && isHistorySnapshot(event.state.aboutMeApp)
         ? event.state.aboutMeApp
         : historySnapshotFromUrl()
+      const wasMenuOpen = historySnapshot.current.menu
       historySnapshot.current = next
       setPage(next.page)
       setCatalog(next.catalog)
@@ -524,11 +533,52 @@ export default function App() {
       setNotice(next.notice)
       setNoticeMessage(next.noticeMessage)
       setActiveDialog(next.activeDialog)
-      requestAnimationFrame(() => main.current?.focus({ preventScroll: true }))
+      if (!wasMenuOpen && !next.menu) requestAnimationFrame(() => main.current?.focus({ preventScroll: true }))
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
+
+  useEffect(() => {
+    if (!menu) return
+    const previousOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        toggleSiteMenu()
+        return
+      }
+      if (event.key !== 'Tab') return
+      const buttons = menuPanel.current?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')
+      if (!buttons?.length) return
+      const first = buttons[0]
+      const last = buttons[buttons.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      window.removeEventListener('keydown', onKeyDown)
+      document.body.style.overflow = previousOverflow
+    }
+  }, [menu])
+
+  useLayoutEffect(() => {
+    if (menu) {
+      menuWasOpen.current = true
+      const focusDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300
+      const timeout = window.setTimeout(() => menuPanel.current?.querySelector<HTMLButtonElement>('button')?.focus({ preventScroll: true }), focusDelay)
+      return () => window.clearTimeout(timeout)
+    }
+    if (menuWasOpen.current) menuToggle.current?.focus({ preventScroll: true })
+    menuWasOpen.current = false
+  }, [menu])
 
   useEffect(() => {
     const noticeOpen = activeDialog === 'notice'
@@ -582,10 +632,28 @@ export default function App() {
   }
 
   const showInfo = (text: string, message = 'このプロトタイプにはリンク先が設定されていません。') => {
-    pushSnapshot({ ...historySnapshot.current, notice: text, noticeMessage: message, activeDialog: 'notice' })
+    const next = { ...historySnapshot.current, menu: false, notice: text, noticeMessage: message, activeDialog: 'notice' as const }
+    if (historySnapshot.current.menu) replaceSnapshot(next)
+    else pushSnapshot(next)
     setNotice(text)
     setNoticeMessage(message)
+    setMenu(false)
     setActiveDialog('notice')
+  }
+  function validateForm(): boolean {
+    const requiredFields: { label: string; value: string }[] = [
+      { label: '名前', value: draft.name },
+      { label: 'Twitter ID', value: draft.id },
+      { label: '年齢', value: draft.age },
+      { label: '性別', value: draft.gender },
+      ...draft.characters.map((value, index) => ({ label: `推しキャラ${index > 0 ? ` ${index + 1}` : ''}`, value })),
+      ...draft.songs.map((value, index) => ({ label: `推し曲${index > 0 ? ` ${index + 1}` : ''}`, value })),
+      { label: 'ひとこと', value: draft.note },
+    ]
+    const missingField = requiredFields.find(field => field.value.trim().length === 0)
+    if (!missingField) return true
+    showInfo('入力内容を確認してください', `"${missingField.label}"が入力されていません。`)
+    return false
   }
   const openPreview = () => {
     const canvas = preview.current?.querySelector('canvas')
@@ -657,7 +725,7 @@ export default function App() {
     setActiveDialog(null); setPreviewImage('')
     scrollTop()
     const target = preview.current
-    if (target && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (target && origin !== 'listing' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const to = target.getBoundingClientRect()
       target.animate([{ transform: `translate(${from.left - to.left}px,${from.top - to.top}px) scale(${from.width / to.width},${from.height / to.height})` }, { transform: 'none' }], { duration: 300, easing: 'ease-out' })
     }
@@ -673,11 +741,6 @@ export default function App() {
     pushSnapshot({ ...historySnapshot.current, page: 'wizard', step: next })
     setStep(next)
     requestAnimationFrame(() => document.getElementById('active-step')?.focus({ preventScroll: true }))
-  }
-
-  function illustration() {
-    go('home')
-    requestAnimationFrame(() => document.getElementById('illustration')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }))
   }
 
   const matches = ['東方', '東方project', title, 'とうほう', 'touhou'].some(keyword => keyword.toLowerCase().includes(result.replace(/^#/, '').toLowerCase()))
@@ -749,24 +812,47 @@ export default function App() {
     <header className="sticky top-0 z-20 bg-[#fafafa] shadow-[0_1px_3px_#0002]">
       <div className="relative flex h-[clamp(45px,8.8vw,67px)] items-center justify-between px-[1.3%]">
         <div className="flex items-center">
-          <button type="button" aria-label="メニュー" aria-expanded={menu} aria-controls="site-menu" onClick={toggleSiteMenu} className="grid size-11 place-items-center"><span aria-hidden className="grid w-[clamp(15px,3.5vw,26px)] gap-[4px]">{[1, 2, 3].map(line => <span key={line} className="h-[2px] rounded-full bg-current" />)}</span></button>
-          <button type="button" aria-label="ホーム" onClick={() => go('home')} className="grid size-11 place-items-center"><Art file="b085d17737b3d067.svg" className="w-[clamp(17px,3.9vw,29.7193px)]" /></button>
+          <button ref={menuToggle} type="button" aria-label={menu ? 'メニューを閉じる' : 'メニュー'} aria-expanded={menu} aria-controls="site-menu" onClick={toggleSiteMenu} className="grid size-11 place-items-center">
+            <span aria-hidden="true" className="relative block h-[14px] w-[clamp(15px,3.5vw,26px)]">
+              <span className={`absolute left-0 top-0 h-[2px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] ${menu ? 'translate-y-[6px] rotate-45' : ''}`} />
+              <span className={`absolute left-0 top-1/2 h-[2px] w-full -translate-y-1/2 rounded-full bg-current transition-opacity duration-200 ${menu ? 'opacity-0' : 'opacity-100'}`} />
+              <span className={`absolute bottom-0 left-0 h-[2px] w-full origin-center rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(.4,0,.2,1)] ${menu ? '-translate-y-[6px] -rotate-45' : ''}`} />
+            </span>
+          </button>
+          <button type="button" aria-label="ホーム" inert={menu} onClick={() => go('home')} className="grid size-11 place-items-center"><Art file="b085d17737b3d067.svg" className="w-[clamp(17px,3.9vw,29.7193px)]" /></button>
         </div>
-        <button type="button" aria-label="About me!! ホーム" className="absolute left-1/2 grid min-h-11 -translate-x-1/2 touch-pan-x place-items-center" onPointerDown={e => { dragY.current = e.clientY; didDrag.current = false }} onPointerCancel={() => { dragY.current = null }} onPointerUp={e => { if (dragY.current !== null && Math.abs(e.clientY - dragY.current) > 22) { didDrag.current = true; toggleHeader() } dragY.current = null }} onClick={() => { if (!didDrag.current) go('home'); didDrag.current = false }}><Brand /></button>
+        <button type="button" aria-label="About me!! ホーム" inert={menu} className="absolute left-1/2 grid min-h-11 -translate-x-1/2 touch-pan-x place-items-center" onPointerDown={e => { dragY.current = e.clientY; didDrag.current = false }} onPointerCancel={() => { dragY.current = null }} onPointerUp={e => { if (dragY.current !== null && Math.abs(e.clientY - dragY.current) > 22) { didDrag.current = true; toggleHeader() } dragY.current = null }} onClick={() => { if (!didDrag.current) go('home'); didDrag.current = false }}><Brand /></button>
         <button type="button" aria-label={compact ? 'ナビゲーションを表示' : 'ナビゲーションを折りたたむ'} aria-expanded={!compact} aria-controls="primary-nav" onClick={toggleHeader} className="grid size-11 place-items-center"><Art key={String(compact)} file={compact ? '9f308d3cf8eb7a0b.svg' : '20280a518f7b3af1.svg'} className="w-[clamp(13px,3vw,23.1699px)]" /></button>
       </div>
-      <div inert={compact} id="primary-nav" className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${compact ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'}`}>
+      <div inert={compact || menu} aria-hidden={compact || menu} id="primary-nav" className={`grid overflow-hidden transition-[grid-template-rows,opacity] duration-300 ease-out ${compact ? 'grid-rows-[0fr] opacity-0' : 'grid-rows-[1fr] opacity-100'}`}>
         <nav aria-label="メイン" className="grid min-h-0 grid-cols-3 overflow-hidden">
           {[['カードメーカー', () => go('cards')], ['イラスト', () => showInfo('イラスト', 'β版ではこの機能はまだ使えません！')], ['お題箱', () => showInfo('お題箱', 'β版ではこの機能はまだ使えません！')]].map(([label, run], index) => <button key={String(label)} onClick={run as () => void} aria-current={page !== 'home' && index === 0 ? 'page' : undefined} className={`min-h-[clamp(44px,7.5vw,57px)] border border-[#e3e3e3] border-b-[3px] px-1 text-[clamp(14px,3.2vw,24.453px)] tracking-[-.1em] hover:bg-[#f0f0f0] ${page !== 'home' && index === 0 ? 'border-b-[#ff5858]' : 'border-b-[#dfdfdf]'}`}>{String(label)}</button>)}
         </nav>
       </div>
-      {menu && <nav id="site-menu" aria-label="サイトメニュー" onKeyDown={e => { if (e.key === 'Escape') toggleSiteMenu() }} className={`absolute left-2 top-full grid min-w-48 gap-1 p-2 ${cardSurface}`}>
-        {[['ホーム', () => go('home')], ['カードメーカー', () => go('cards')], ['イラスト', illustration]].map(([label, run]) => <button key={String(label)} className="min-h-11 rounded px-3 text-left hover:bg-[#e8e8e8]" onClick={run as () => void}>{String(label)}</button>)}
-      </nav>}
     </header>
+    <div
+      role="dialog"
+      aria-label="サイトメニュー"
+      aria-modal={menu}
+      aria-hidden={!menu}
+      inert={!menu}
+      className={`fixed inset-x-0 bottom-0 top-[clamp(45px,8.8vw,67px)] z-30 transition-[visibility] duration-300 ${menu ? 'visible pointer-events-auto' : 'invisible pointer-events-none delay-300'}`}
+    >
+      <button type="button" aria-label="メニューを閉じる" tabIndex={-1} onClick={toggleSiteMenu} className={`absolute inset-0 bg-black/35 backdrop-blur-[8px] transition-opacity duration-300 ease-out ${menu ? 'opacity-100' : 'opacity-0'}`} />
+      <nav ref={menuPanel} id="site-menu" aria-label="サイトメニュー" data-open={menu} className="site-menu-panel absolute inset-y-0 left-0 z-10 flex w-[min(82vw,320px)] flex-col gap-1 overflow-y-auto bg-[#fafafa] px-4 py-5 shadow-[2px_0_12px_#0003]">
+        <button type="button" aria-current={page === 'home' ? 'page' : undefined} onClick={() => go('home')} className="min-h-12 rounded-lg px-4 text-left text-[18px] hover:bg-[#f0f0f0]">ホーム</button>
+        <button type="button" aria-current={page === 'cards' ? 'page' : undefined} onClick={() => go('cards')} className="min-h-12 rounded-lg px-4 text-left text-[18px] hover:bg-[#f0f0f0]">カードメーカー</button>
+        <button type="button" onClick={() => showInfo('イラスト', 'β版ではこの機能はまだ使えません！')} className="min-h-12 rounded-lg px-4 text-left text-[18px] hover:bg-[#f0f0f0]">イラスト</button>
+        <button type="button" onClick={() => showInfo('お題箱', 'β版ではこの機能はまだ使えません！')} className="min-h-12 rounded-lg px-4 text-left text-[18px] hover:bg-[#f0f0f0]">お題箱</button>
+        <div className="mt-auto grid gap-1 border-t border-[#e5e5e5] pt-3">
+          <button type="button" onClick={() => showInfo('このサイトについて', '東方Projectの自己紹介カードを作成・保存できるサイトです。')} className="min-h-10 rounded-lg px-4 text-left text-[13px] text-[#858585] hover:bg-[#f0f0f0]">このサイトについて</button>
+          <button type="button" onClick={() => showInfo('バグ報告フォーム')} className="min-h-10 rounded-lg px-4 text-left text-[13px] text-[#858585] hover:bg-[#f0f0f0]">バグ報告フォーム</button>
+        </div>
+      </nav>
+    </div>
 
-    <main ref={main} tabIndex={-1} className="flex-1 outline-none">
-      <div key={page} className="page-wipe">
+    <main ref={main} tabIndex={-1} inert={menu} aria-hidden={menu} className="flex-1 outline-none">
+      <div key={page} className={page === 'home' ? 'animate-reveal' : page === 'wizard' ? '' : 'page-wipe'}>
       {page === 'home' && <Home compact={compact} open={() => go('cards')} />}
       {!isEditor && page !== 'home' && page !== 'preview' && <div className={`${content} pb-[clamp(44px,10vw,80px)] pt-[clamp(18px,3.5vw,27px)]`}>
         <div className="mb-3 flex flex-wrap items-center gap-0.5 font-input text-[clamp(11px,1.84vw,14px)] font-[350] tracking-[.1em]">
@@ -786,7 +872,7 @@ export default function App() {
           </div>
         </section>}
         {page === 'results' && <h1 className="mb-[5%] text-[clamp(17px,4.08vw,31.017px)]">“{result}” <span className="text-[.78em]">の検索結果</span></h1>}
-        {(page === 'cards' || page === 'results') && (page === 'cards' || matches ? <CardListing onSelectColor={(index, source) => startCard(index, source, 'listing', page)} /> : <div className={`${cardSurface} p-6`}><p>該当するテンプレートはありません。</p><button className="mt-2 min-h-11 underline" onClick={() => go('cards')}>検索に戻る</button></div>)}
+        {(page === 'cards' || page === 'results') && (page === 'cards' || matches ? <CardListing compact={compact} onSelectColor={(index, source) => startCard(index, source, 'listing', page)} /> : <div className={`${cardSurface} p-6`}><p>該当するテンプレートはありません。</p><button className="mt-2 min-h-11 underline" onClick={() => go('cards')}>検索に戻る</button></div>)}
         {page === 'palette' && <>
           <div className={`${cardSurface} grid grid-cols-2 gap-[clamp(10px,2.8vw,22px)] p-[4%]`}>
             {themes.map(([label, file], index) => <button key={file} aria-label={`${label}のカードを編集`} onClick={e => startCard(index, e.currentTarget)} className={`group block overflow-hidden rounded-[4px] hover:brightness-95 ${index === 0 ? 'col-start-1' : index === 1 ? 'col-start-1' : ''}`}><Art file={file} alt={`${label}のカード`} className={`${thumb} card-image-zoom`} /></button>)}
@@ -796,13 +882,13 @@ export default function App() {
       </div>}
 
       {isEditor && <div
-        className={page === 'wizard' ? 'fixed inset-0 z-10 w-full' : page === 'form' ? '' : 'mx-auto max-w-[min(760px,calc((100dvh-350px)*.707))]'}
+        className={`${page === 'wizard' ? `${editorOrigin === 'listing' ? 'animate-reveal' : 'page-wipe'} fixed inset-0 z-10 w-full` : page === 'form' ? '' : 'mx-auto max-w-[min(760px,calc((100dvh-350px)*.707))]'}`}
       >
         {page === 'form' && <div className={`${content} pt-5`}>
           <div className="mb-3 font-input text-[clamp(11px,1.84vw,14px)] font-[350] tracking-[.1em]"><button onClick={() => go('home')}>ホーム</button>/<button onClick={() => go('cards')}>カードメーカー</button>/<span className="text-[#a70101]">{title}</span></div>
           <div className="rounded-md border border-[#cacaca] shadow-[1px_2px_2px_#0002]"><ProfileCard tone={tone} draft={draft} innerRef={preview} /></div>
         </div>}
-        {page === 'wizard' && <ProfileCard tone={tone} draft={draft} innerRef={preview} fullscreen fitScreen={formCollapsed} />}
+        {page === 'wizard' && <ProfileCard tone={tone} draft={draft} innerRef={preview} fullscreen fitScreen={formCollapsed} navCollapsed={compact} />}
         <section
           aria-label="入力フォーム"
           className={`${page === 'wizard' ? 'absolute inset-x-0 bottom-0 z-10 animate-reveal rounded-t-[10px] bg-[#f6f6f6f2] transition-transform duration-300' : 'relative mt-5'} bg-[#f6f6f6] text-[clamp(17px,3.68vw,28px)]`}
@@ -823,7 +909,7 @@ export default function App() {
             </div>
           </> : <div className="mx-auto grid w-[81%] max-w-[565px] gap-[clamp(15px,3vw,26px)] pb-10 pt-4">
             {stepFields}
-            <div className="flex flex-wrap items-center justify-between gap-2"><Back onClick={() => go(editorBackPage)} /><button type="button" onClick={openPreview} className="min-h-11 rounded-md bg-[#b93636] px-4 text-[16px] text-white">次に進む</button></div>
+            <div className="flex flex-wrap items-center justify-between gap-2"><Back onClick={() => { setStep(5); go('wizard', false, { step: 5 }) }} /><button type="button" onClick={() => { if (validateForm()) openPreview() }} className="min-h-11 rounded-md bg-[#b93636] px-4 text-[16px] text-white">次に進む</button></div>
           </div>}
         </section>
       </div>}
@@ -843,17 +929,17 @@ export default function App() {
       </section>}
       </div>
     </main>
-    {!isEditor && <Footer info={showInfo} compact={compact} />}
-    <dialog ref={saveDialog} onClose={dismissDialog} aria-labelledby="save-preview-title" className="m-auto max-h-[92dvh] w-[min(92%,520px)] overflow-y-auto rounded-[10px] bg-[#fafafa] p-5 text-[#222] shadow-xl backdrop:bg-black/35">
+    {!isEditor && <Footer info={showInfo} compact={compact} inert={menu} />}
+    <dialog ref={saveDialog} onClose={dismissDialog} aria-labelledby="save-preview-title" className="focus-in m-auto max-h-[92dvh] w-[min(92%,520px)] overflow-y-auto rounded-[10px] bg-[#fafafa] p-5 text-[#222] shadow-xl backdrop:bg-black/35">
       <h2 id="save-preview-title" className="text-center text-lg">長押しで保存</h2>
       <p className="my-3 text-center text-[14px]">画像を長押しして保存してください。</p>
       {previewImage && <img src={previewImage} alt={`${title}の保存用画像`} className="mx-auto block max-h-[68dvh] w-auto max-w-full" />}
-      <form method="dialog" className="mt-4 text-right"><button className="min-h-11 rounded-md bg-[#b93636] px-4 text-white">閉じる</button></form>
+      <form method="dialog" className="focus-in-actions mt-4 text-right"><button className="min-h-11 rounded-md bg-[#b93636] px-4 text-white">閉じる</button></form>
     </dialog>
-    <dialog ref={dialog} onClose={dismissDialog} aria-labelledby="notice-title" className="m-auto w-[min(88%,420px)] rounded-[10px] bg-[#fafafa] p-6 text-[#222] shadow-xl backdrop:bg-black/35">
+    <dialog ref={dialog} onClose={dismissDialog} aria-labelledby="notice-title" className="focus-in m-auto w-[min(88%,420px)] rounded-[10px] bg-[#fafafa] p-6 text-[#222] shadow-xl backdrop:bg-black/35">
       <h2 id="notice-title" className="text-xl">{notice}</h2>
       <p className="mt-3 text-[15px]">{noticeMessage}</p>
-      <form method="dialog" className="mt-4 text-right"><button autoFocus className="min-h-11 rounded-md bg-[#b93636] px-4 text-white">閉じる</button></form>
+      <form method="dialog" className="focus-in-actions mt-4 text-right"><button autoFocus className="min-h-11 rounded-md bg-[#b93636] px-4 text-white">閉じる</button></form>
     </dialog>
   </div>
 }

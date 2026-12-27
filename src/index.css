@@ -54,9 +54,31 @@
   animation: page-wipe-in 420ms cubic-bezier(.77, 0, .18, 1) both;
 }
 
+.site-menu-panel {
+  transform: translateX(-100%);
+  transition: transform 300ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.site-menu-panel[data-open='true'] {
+  transform: translateX(0);
+}
+
 @keyframes page-wipe-in {
   from { clip-path: inset(0 0 0 100%); }
   to { clip-path: inset(0 0 0 0); }
+}
+
+.focus-in[open] {
+  animation: focus-in 280ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.focus-in[open] .focus-in-actions {
+  animation: focus-in 320ms cubic-bezier(.2, .75, .25, 1) 60ms both;
+}
+
+@keyframes focus-in {
+  from { opacity: 0; transform: scale(.96); filter: blur(4px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
 .card-image-zoom {
