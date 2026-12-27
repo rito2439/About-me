@@ -376,6 +376,7 @@ function ProfileCard({ tone, draft, innerRef, fullscreen = false, fitScreen = fa
 }
 
 export default function App() {
+  const [showIntro, setShowIntro] = useState(true)
   const [initialSnapshot] = useState(readInitialHistorySnapshot)
   const [page, setPage] = useState<Page>(initialSnapshot.page)
   const [catalog, setCatalog] = useState<Page>(initialSnapshot.catalog)
@@ -417,6 +418,16 @@ export default function App() {
     noticeMessage,
     activeDialog,
   })
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShowIntro(false)
+      return
+    }
+
+    const timeoutId = window.setTimeout(() => setShowIntro(false), 2350)
+    return () => window.clearTimeout(timeoutId)
+  }, [])
 
   useEffect(() => {
     const snapshot = currentSnapshot()
@@ -666,6 +677,9 @@ export default function App() {
   const stepFields = [field('name', '名前'), field('id', 'Twitter ID'), ageFields, list('characters', '推しキャラ'), list('songs', '推し曲'), field('note', 'ひとこと')]
 
   return <div lang="ja" className="flex min-h-dvh flex-col bg-[#f0f0f0] text-[#2a2a2a]">
+    {showIntro && <div className="intro-splash" aria-hidden="true">
+      <div className="intro-splash__logo"><Brand hero /></div>
+    </div>}
     <header className="sticky top-0 z-20 bg-[#fafafa] shadow-[0_1px_3px_#0002]">
       <div className="relative flex h-[clamp(45px,8.8vw,67px)] items-center justify-between px-[1.3%]">
         <div className="flex items-center">
