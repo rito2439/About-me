@@ -35,16 +35,55 @@
 
 .intro-splash__logo {
   max-width: 90vw;
-  animation: intro-logo-arrive 900ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
-@keyframes intro-logo-arrive {
-  from { opacity: 0; transform: translateY(18px) scale(.92); filter: blur(10px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.intro-splash__logo .font-brand > span {
+  animation: tracking-in-expand 900ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes tracking-in-expand {
+  from { opacity: 0; letter-spacing: -.5em; filter: blur(3px); }
+  to { opacity: 1; letter-spacing: -.045em; filter: blur(0); }
 }
 
 @keyframes intro-splash-exit {
   to { opacity: 0; visibility: hidden; }
+}
+
+.page-wipe {
+  animation: page-wipe-in 420ms cubic-bezier(.77, 0, .18, 1) both;
+}
+
+@keyframes page-wipe-in {
+  from { clip-path: inset(0 0 0 100%); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.card-image-zoom {
+  transition: transform 220ms ease;
+}
+
+.color-variant-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #d6d6d6 transparent;
+}
+
+.color-variant-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.color-variant-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.color-variant-scroll::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d6d6d6;
+}
+
+.group:hover .card-image-zoom,
+.group:focus-visible .card-image-zoom {
+  transform: scale(1.05);
 }
 
 .neu-raised {
