@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 
 const title = '東方自己紹介カード１'
-const assets = '/assets/'
+const assets = `${import.meta.env.BASE_URL}assets/`
 const themes = [
   ['白', 'e6119ea82e11eb3c.png', '#292929'], ['桜', 'f59ec36183ce202c.png', '#8d2525'],
   ['紅', 'a10b2e261aa13c81.png', '#8d2525'], ['淡黄', 'e97af173c2cc040e.png', '#77500c'],
@@ -235,13 +235,13 @@ function Home({ open, compact }: { open: () => void; compact: boolean }) {
     <div className={`mx-auto grid w-[87%] max-w-[660px] gap-[clamp(15px,3.9vw,30px)] py-[clamp(27px,7.3vw,55px)]`}>
       <section>
         <div className="relative w-full">
-          <img src="/assets/home-card-maker.png" alt="" className="block h-auto w-full" draggable={false} />
+          <img src={`${assets}home-card-maker.png`} alt="" className="block h-auto w-full" draggable={false} />
           <Open onClick={open} label="カードメーカー" compact={compact} overlay />
         </div>
       </section>
       <section id="illustration" className="scroll-mt-28">
         <div className="relative w-full">
-          <img src="/assets/home-illustration.png" alt="" className="block h-auto w-full" draggable={false} />
+          <img src={`${assets}home-illustration.png`} alt="" className="block h-auto w-full" draggable={false} />
           <WindowBar bare floating />
           <Open onClick={open} label="イラスト" compact={compact} overlay />
         </div>
@@ -902,9 +902,9 @@ export default function App() {
             <div className="px-[2.5%]"><Back small onClick={() => step === 0 ? go(editorBackPage) : moveStep(step - 1)} /></div>
             <form key={step} id="active-step" tabIndex={-1} aria-label={stepNames[step]} onSubmit={e => { e.preventDefault(); if (step < 5) moveStep(step + 1); else go('form') }} className="relative flex items-end px-[9.8%] pb-7">
               <div className={`min-w-0 ${step === 2 ? 'w-[70%]' : 'w-full'} pr-[clamp(44px,7vw,54px)]`}>{stepFields[step]}</div>
-              <button type="submit" aria-label={step === 5 ? '全項目を表示' : '次へ'} className="absolute bottom-0 right-2 grid size-[clamp(44px,7vw,54px)] place-items-center"><img src="/assets/wizard-next.png" alt="" className="pointer-events-none size-full object-contain" /></button>
+              <button type="submit" aria-label={step === 5 ? '全項目を表示' : '次へ'} className="absolute bottom-0 right-2 grid size-[clamp(44px,7vw,54px)] place-items-center"><img src={`${assets}wizard-next.png`} alt="" className="pointer-events-none size-full object-contain" /></button>
             </form>
-            <div className="bg-[url('/assets/6ecc4dcf9491ee4b.png')] bg-cover bg-center px-[2.5%] pb-3 pt-1">
+            <div className="bg-cover bg-center px-[2.5%] pb-3 pt-1" style={{ backgroundImage: `url(${assets}6ecc4dcf9491ee4b.png)` }}>
               <ol className="grid grid-cols-6 gap-[1%]" aria-label="入力の進み具合">{stepNames.map((name, index) => <li key={name} aria-current={step === index ? 'step' : undefined} className={`h-[clamp(4px,1vw,8px)] shadow-[0_1px_2px_#0003] ${index <= step ? 'bg-[#ff5858]' : 'bg-[#fcfcfc]'}`}><span className="sr-only">{name}</span></li>)}</ol>
             </div>
           </> : <div className="mx-auto grid w-[81%] max-w-[565px] gap-[clamp(15px,3vw,26px)] pb-10 pt-4">
