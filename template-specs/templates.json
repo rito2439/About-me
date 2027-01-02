@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "touhou-profile-card-1",
+      "title": "東方自己紹介カード１",
+      "tags": [
+        "#東方project",
+        "#東方"
+      ],
+      "publishedAt": "X年X月X日",
+      "imageFolderPath": "public/assets/",
+      "imageVariants": [
+        {
+          "label": "白",
+          "file": "e6119ea82e11eb3c.png",
+          "textColor": "#292929"
+        },
+        {
+          "label": "桜",
+          "file": "f59ec36183ce202c.png",
+          "textColor": "#8d2525"
+        },
+        {
+          "label": "紅",
+          "file": "a10b2e261aa13c81.png",
+          "textColor": "#8d2525"
+        },
+        {
+          "label": "淡黄",
+          "file": "e97af173c2cc040e.png",
+          "textColor": "#77500c"
+        },
+        {
+          "label": "黄",
+          "file": "fd6318d09d2dcd65.png",
+          "textColor": "#77500c"
+        },
+        {
+          "label": "淡青",
+          "file": "e9ce37bc10bcd541.png",
+          "textColor": "#274670"
+        },
+        {
+          "label": "青",
+          "file": "517c51d64643b1db.png",
+          "textColor": "#274670"
+        },
+        {
+          "label": "淡橙",
+          "file": "fd0a3bef197ee365.png",
+          "textColor": "#824025"
+        },
+        {
+          "label": "橙",
+          "file": "8fefc804ba37a5be.png",
+          "textColor": "#824025"
+        },
+        {
+          "label": "淡水色",
+          "file": "c6e18ea2830333b1.png",
+          "textColor": "#195661"
+        },
+        {
+          "label": "水色",
+          "file": "52ea8b0035544781.png",
+          "textColor": "#195661"
+        }
+      ],
+      "inputForm": {
+        "stepCount": 6,
+        "fieldCount": 7,
+        "steps": [
+          {
+            "label": "名前",
+            "fields": [
+              "name"
+            ]
+          },
+          {
+            "label": "Twitter ID",
+            "fields": [
+              "id"
+            ]
+          },
+          {
+            "label": "年齢・性別",
+            "fields": [
+              "age",
+              "gender"
+            ]
+          },
+          {
+            "label": "推しキャラ",
+            "fields": [
+              "characters"
+            ]
+          },
+          {
+            "label": "推し曲",
+            "fields": [
+              "songs"
+            ]
+          },
+          {
+            "label": "ひとこと",
+            "fields": [
+              "note"
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "key": "name",
+            "canvasKey": "name",
+            "label": "名前",
+            "type": "text",
+            "placeholder": "八雲紫（21）",
+            "characterLimit": {
+              "max": 10,
+              "unit": "weightedCharacters",
+              "weights": {
+                "asciiAndHalfWidthKana": 0.5,
+                "other": 1
+              }
+            }
+          },
+          {
+            "key": "id",
+            "canvasKey": "xid",
+            "label": "Twitter ID",
+            "type": "text",
+            "placeholder": "yakumo_yukari_21",
+            "prefixOnCard": "@",
+            "characterLimit": {
+              "max": 20,
+              "unit": "characters"
+            },
+            "allowedPattern": "^[A-Za-z0-9_]*$"
+          },
+          {
+            "key": "age",
+            "canvasKey": "age",
+            "label": "年齢",
+            "type": "text",
+            "placeholder": "15歳",
+            "characterLimit": {
+              "max": 10,
+              "unit": "utf16CodeUnits"
+            }
+          },
+          {
+            "key": "gender",
+            "canvasKey": "gender",
+            "label": "性別",
+            "type": "text",
+            "placeholder": "男",
+            "wizardControl": {
+              "type": "select",
+              "options": [
+                "男",
+                "女",
+                "男性",
+                "女性",
+                "秘密",
+                "不明"
+              ],
+              "initialValue": "",
+              "placeholder": "未選択"
+            },
+            "characterLimit": {
+              "max": 10,
+              "unit": "utf16CodeUnits"
+            }
+          },
+          {
+            "key": "characters",
+            "canvasKey": "characters",
+            "label": "推しキャラ",
+            "type": "textList",
+            "placeholders": [
+              "古明地こいし",
+              "霧雨魔理沙",
+              "博麗霊夢"
+            ],
+            "maxEntries": 3,
+            "characterLimit": {
+              "max": 15,
+              "unit": "weightedCharacters",
+              "weights": {
+                "asciiAndHalfWidthKana": 0.5,
+                "other": 1
+              }
+            }
+          },
+          {
+            "key": "songs",
+            "canvasKey": "songs",
+            "label": "推し曲",
+            "type": "textList",
+            "placeholders": [
+              "U.N.オーエンは彼女なのか？",
+              "亡き王女の為のセプテット",
+              "ハルトマンの妖怪少女"
+            ],
+            "maxEntries": 3,
+            "characterLimit": {
+              "max": 15,
+              "unit": "weightedCharacters",
+              "weights": {
+                "asciiAndHalfWidthKana": 0.5,
+                "other": 1
+              }
+            }
+          },
+          {
+            "key": "note",
+            "canvasKey": "note",
+            "label": "ひとこと",
+            "type": "textarea",
+            "rows": 2,
+            "placeholder": "最大36文字...",
+            "characterLimit": {
+              "max": 36,
+              "unit": "unicodeCodePoints"
+            },
+            "maxLines": 2
+          }
+        ]
+      },
+      "xPostText": "【東方自己紹介カード】\n\n#東方好きと繋がりたい\n\n#東方自己紹介カード #東方自己紹介カードメーカー",
+      "canvas": {
+        "width": 768,
+        "height": 1086,
+        "sourceAspectRatio": "2693/3811",
+        "coordinateUnit": "px",
+        "textDefaults": {
+          "fontFamily": [
+            "Shippori Mincho",
+            "Zen Old Mincho",
+            "serif"
+          ],
+          "fontWeight": 600,
+          "textBaseline": "middle",
+          "lineHeightMultiplier": 1.38,
+          "textColorSource": "imageVariants[].textColor"
+        },
+        "textPositions": [
+          {
+            "fieldKey": "name",
+            "x": 384,
+            "y": 342.09,
+            "fontSize": 30.72,
+            "maxWidth": 460.8,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "xid",
+            "x": 384,
+            "y": 437.658,
+            "fontSize": 21.504,
+            "maxWidth": 460.8,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "age",
+            "x": 261.12,
+            "y": 521.28,
+            "fontSize": 21.504,
+            "maxWidth": 199.68,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "gender",
+            "x": 506.88,
+            "y": 521.28,
+            "fontSize": 21.504,
+            "maxWidth": 199.68,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "characters",
+            "x": 384,
+            "y": 608.16,
+            "fontSize": 20.736,
+            "maxWidth": 445.44,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "songs",
+            "x": 384,
+            "y": 695.04,
+            "fontSize": 19.2,
+            "maxWidth": 445.44,
+            "textAlign": "center"
+          },
+          {
+            "fieldKey": "note",
+            "x": 384,
+            "y": 830.79,
+            "fontSize": 19.2,
+            "maxWidth": 445.44,
+            "textAlign": "center",
+            "direction": "up",
+            "maxLines": 2
+          }
+        ]
+      }
+    }
+  ]
+}

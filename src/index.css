@@ -54,6 +54,17 @@
   animation: page-wipe-in 420ms cubic-bezier(.77, 0, .18, 1) both;
 }
 
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 600ms ease-out, transform 600ms ease-out;
+}
+
+.scroll-reveal[data-scroll-revealed='true'] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .site-menu-panel {
   transform: translateX(-100%);
   transition: transform 300ms cubic-bezier(.22, 1, .36, 1);
@@ -61,6 +72,82 @@
 
 .site-menu-panel[data-open='true'] {
   transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .wizard-desktop-layout {
+    --wizard-form-inset: 20px;
+    --wizard-card-gap: 20px;
+    --wizard-card-shadow-space: 24px;
+    --wizard-header-height: calc(clamp(45px, 8.8vw, 67px) + clamp(44px, 7.5vw, 57px));
+    --wizard-panel-size: min(720px, calc(50vw - var(--wizard-card-gap) - var(--wizard-form-inset)), calc(100dvh - var(--wizard-header-height) - var(--wizard-form-inset) - var(--wizard-form-inset)));
+    --wizard-panel-height: calc(100dvh - var(--wizard-header-height) - var(--wizard-form-inset) - var(--wizard-form-inset));
+  }
+
+  .wizard-desktop-layout[data-nav-collapsed='true'] {
+    --wizard-header-height: clamp(45px, 8.8vw, 67px);
+  }
+
+  .wizard-card-pane {
+    position: absolute;
+    top: var(--wizard-header-height);
+    right: calc(50vw + var(--wizard-card-gap) - var(--wizard-card-shadow-space));
+    bottom: 0;
+    left: calc(50vw - var(--wizard-panel-size) - var(--wizard-card-gap) - var(--wizard-card-shadow-space));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .wizard-desktop-layout .wizard-profile-card {
+    position: relative !important;
+    inset: auto !important;
+    display: flex;
+    width: var(--wizard-panel-size) !important;
+    height: var(--wizard-panel-height) !important;
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+    padding: var(--wizard-form-inset);
+    overflow: hidden;
+    border: 1px solid #dedede;
+    border-radius: 14px;
+    background-color: #f6f6f6;
+    box-shadow: 0 8px 24px #0002;
+  }
+
+  .wizard-desktop-layout .wizard-profile-card > canvas {
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+  }
+
+  .wizard-desktop-layout .wizard-form-panel {
+    position: absolute;
+    top: calc(var(--wizard-header-height) + var(--wizard-form-inset));
+    right: calc(50vw - var(--wizard-panel-size) - var(--wizard-card-gap));
+    bottom: var(--wizard-form-inset);
+    left: calc(50vw + var(--wizard-card-gap));
+    display: flex;
+    width: var(--wizard-panel-size);
+    max-width: none;
+    flex-direction: column;
+    margin-inline: auto;
+    overflow-x: hidden;
+    overflow-y: auto;
+    border: 1px solid #dedede;
+    border-radius: 14px;
+    background-color: #f6f6f6;
+    box-shadow: 0 8px 24px #0002;
+  }
+
+  .wizard-desktop-layout .wizard-progress {
+    flex-shrink: 0;
+    margin-top: auto;
+  }
 }
 
 @keyframes page-wipe-in {
@@ -81,10 +168,6 @@
   to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
 
-.card-image-zoom {
-  transition: transform 220ms ease;
-}
-
 .color-variant-scroll {
   scrollbar-width: thin;
   scrollbar-color: #d6d6d6 transparent;
@@ -101,11 +184,6 @@
 .color-variant-scroll::-webkit-scrollbar-thumb {
   border-radius: 999px;
   background: #d6d6d6;
-}
-
-.group:hover .card-image-zoom,
-.group:focus-visible .card-image-zoom {
-  transform: scale(1.05);
 }
 
 .neu-raised {
@@ -141,12 +219,20 @@
 
 @layer base {
   html {
+    background-color: #f0f0f0;
+    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   body {
+    background-color: #f0f0f0;
+    overscroll-behavior-y: none;
     font-family: "Makinas:4 Flat", "Noto Sans JP:Regular", sans-serif;
+  }
+
+  #root {
+    background-color: #f0f0f0;
   }
 
   button:not(:disabled) { cursor: pointer; }
@@ -165,5 +251,11 @@
       scroll-behavior: auto !important;
       transition-duration: 0.01ms !important;
     }
+
+    .scroll-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
   }
 }
